@@ -1,18 +1,24 @@
-/**
- * Welcome to Cloudflare Workers! This is your first worker.
- *
- * - Run `npm run dev` in your terminal to start a development server
- * - Open a browser tab at http://localhost:8787/ to see your worker in action
- * - Run `npm run deploy` to publish your worker
- *
- * Bind resources to your worker in `wrangler.jsonc`. After adding bindings, a type definition for the
- * `Env` object can be regenerated with `npm run cf-typegen`.
- *
- * Learn more at https://developers.cloudflare.com/workers/
- */
+import { initSync, LiteParse } from '@llamaindex/liteparse-wasm';
+import wasmModule from '../liteparse_wasm_bg.wasm';
+
+let initialized = false;
 
 export default {
-	async fetch(request, env, ctx): Promise<Response> {
-		return new Response("Hello World!");
+	async fetch(request: Request): Promise<Response> {
+		if (!initialized) {
+			initSync({ module: wasmModule });
+			initialized = true;
+		}
+
+		const buf = await request.arrayBuffer();
+		const bytes = new Uint8Array(buf);
+
+		const parser = new LiteParse({
+			ocrEnabled: false,
+			outputFormat: 'text',
+		});
+		const result = await parser.parse(bytes);
+
+		return Response.json({ text: result.text, pages: result.pages.length });
 	},
 } satisfies ExportedHandler<Env>;
