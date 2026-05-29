@@ -33,8 +33,8 @@ Response:
 
 ```json
 {
-  "text": "Extracted text content...",
-  "pages": 12
+	"text": "Extracted text content...",
+	"pages": 12
 }
 ```
 
@@ -46,11 +46,11 @@ npm run deploy
 
 ## Project Structure
 
-| File | Description |
-|------|-------------|
-| `src/index.ts` | Worker entrypoint — accepts PDF bytes, runs WASM parser, returns JSON |
-| `liteparse_wasm_bg.wasm` | Compiled LiteParse WebAssembly module |
-| `wrangler.jsonc` | Cloudflare Workers configuration with `CompiledWasm` rule |
+| File                     | Description                                                           |
+| ------------------------ | --------------------------------------------------------------------- |
+| `src/index.ts`           | Worker entrypoint — accepts PDF bytes, runs WASM parser, returns JSON |
+| `liteparse_wasm_bg.wasm` | Compiled LiteParse WebAssembly module                                 |
+| `wrangler.jsonc`         | Cloudflare Workers configuration with `CompiledWasm` rule             |
 
 ## How It Works
 

@@ -6,13 +6,23 @@
 		"deploy": "wrangler deploy",
 		"dev": "wrangler dev",
 		"start": "wrangler dev",
+		"lint": "eslint src/",
+		"prettier": "prettier --write .",
+		"prettier:check": "prettier .",
 		"test": "vitest run",
+		"test:watch": "vitest",
 		"cf-typegen": "wrangler types"
 	},
 	"devDependencies": {
 		"@cloudflare/vitest-pool-workers": "^0.12.4",
+		"@eslint/js": "^10.0.1",
 		"@types/node": "^25.9.1",
+		"eslint": "^10.4.0",
+		"globals": "^17.6.0",
+		"jiti": "^2.7.0",
+		"prettier": "^3.8.3",
 		"typescript": "^5.5.2",
+		"typescript-eslint": "^8.60.0",
 		"vitest": "~3.2.0",
 		"wrangler": "^4.95.0"
 	},
